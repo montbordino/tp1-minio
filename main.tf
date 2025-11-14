@@ -8,26 +8,26 @@ terraform {
 }
 
 provider "minio" {
-  minio_server   = "127.0.0.1:9000"
-  minio_user     = "minioadmin"
-  minio_password = "minioadmin"
+  minio_server   = var.minio_server
+  minio_user     = var.minio_user
+  minio_password = var.minio_password
 }
 
 resource "minio_s3_bucket" "web_bucket" {
-  bucket = "webbucket"
+  bucket = var.bucket_name
   acl    = "public"
 }
 
 resource "minio_s3_object" "index_html" {
-  bucket_name = minio_s3_bucket.web_bucket.bucket
-  object_name = "index.html"
-  source      = "website/src/index.html"
+  bucket_name  = minio_s3_bucket.web_bucket.bucket
+  object_name  = var.index_file
+  source       = "${var.webpath}/${var.index_file}"
   content_type = "text/html"
 }
 
 resource "minio_s3_object" "style_css" {
-  bucket_name = minio_s3_bucket.web_bucket.bucket
-  object_name = "style.css"
-  source      = "website/src/style.css"
+  bucket_name  = minio_s3_bucket.web_bucket.bucket
+  object_name  = var.css_file
+  source       = "${var.webpath}/${var.css_file}"
   content_type = "text/css"
 }
