@@ -15,7 +15,7 @@ provider "minio" {
 
 resource "minio_s3_bucket" "web_bucket" {
   bucket = var.bucket_name
-  acl    = "private"
+  acl    = "public"
 }
 
 resource "minio_s3_object" "index_html" {
