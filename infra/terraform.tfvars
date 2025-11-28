@@ -1,0 +1,5 @@
+minio_server="127.0.0.1:9000"
+bucket_name="tp1-webbucket"
+webpath="../website/src/"
+index_file="index.html"
+css_file="style.css"

@@ -1,7 +1,0 @@
-minio_server="127.0.0.1:9000"
-minio_user="minioadmin"
-minio_password="minioadmin"
-bucket_name="webbucket"
-webpath="website/src/"
-index_file="index.html"
-css_file="style.css"
